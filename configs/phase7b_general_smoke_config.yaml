@@ -1,0 +1,45 @@
+input:
+  ml_dataset: "data/modeling/ml_dataset_zone_model.parquet"
+  feature_list: "data/modeling/feature_columns.txt"
+  target_list: "data/modeling/target_columns.txt"
+
+output:
+  model_dir: "models/general_smoke"
+  prediction_dir: "data/predictions/general_smoke"
+  results_csv: "reports/modeling/phase7b_smoke_results.csv"
+  summary: "reports/modeling/phase7b_smoke_summary.txt"
+  checkpoint: "checkpoints/CHECKPOINT_07B_SMOKE_GENERAL_MODEL_OK.txt"
+
+targets:
+  - label_3m_UP_0_3
+  - label_3m_DOWN_0_3
+  - label_3m_UP_10_PLUS
+  - label_3m_DOWN_10_PLUS
+
+split:
+  train_fraction: 0.70
+  valid_fraction: 0.15
+  test_fraction: 0.15
+  embargo_trading_days: 63
+
+sampling:
+  max_train_rows: 500000
+  max_valid_rows: 150000
+  max_test_rows: 150000
+  random_state: 42
+
+model:
+  type: "hist_gradient_boosting"
+  max_iter: 120
+  learning_rate: 0.06
+  max_leaf_nodes: 31
+  l2_regularization: 0.05
+  random_state: 42
+
+metrics:
+  top_k:
+    - 50
+    - 100
+    - 250
+    - 500
+    - 1000

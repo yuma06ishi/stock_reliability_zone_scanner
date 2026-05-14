@@ -1,0 +1,84 @@
+input:
+  features: "data/features/daily_features.parquet"
+  zone_labels: "data/labels/zone_labels.parquet"
+  feature_manifest: "data/processed/feature_manifest.csv"
+  balanced_pool: "reports/phase66_candidate_pool_balanced_top100.csv"
+
+output:
+  ml_dataset: "data/modeling/ml_dataset_zone_model.parquet"
+  feature_list: "data/modeling/feature_columns.txt"
+  target_list: "data/modeling/target_columns.txt"
+  summary: "reports/modeling/phase7a_ml_dataset_summary.txt"
+  checkpoint: "checkpoints/CHECKPOINT_07A_ML_DATASET_OK.txt"
+
+horizons:
+  - 1m
+  - 2m
+  - 3m
+  - 4m
+  - 5m
+  - 6m
+  - 7m
+  - 8m
+
+target_zones:
+  - UP_0_3
+  - DOWN_0_3
+  - UP_5_PLUS
+  - DOWN_5_PLUS
+  - UP_10_PLUS
+  - DOWN_10_PLUS
+  - UP_15_PLUS
+  - DOWN_15_PLUS
+  - UP_20_PLUS
+  - DOWN_20_PLUS
+
+feature_patterns:
+  include_prefixes:
+    - return_
+    - log_return_
+    - close_to_sma_
+    - volatility_
+    - positive_day_ratio_
+    - avg_volume_
+    - relative_volume_
+    - avg_dollar_volume_
+    - distance_from_
+    - current_drawdown_
+    - rolling_high_
+    - rolling_low_
+
+  include_exact:
+    - intraday_range_pct
+    - gap_pct
+    - close_strength
+    - body_pct
+    - upper_wick_pct
+    - lower_wick_pct
+    - green_candle
+    - gap_and_fade
+    - weak_close_flag
+    - strong_close_flag
+    - recent_pump_5d
+    - recent_crash_5d
+    - huge_range_flag
+    - high_volume_flag
+    - breakout_20d
+    - breakout_60d
+    - breakout_120d
+    - breakdown_20d
+    - breakdown_60d
+    - breakdown_120d
+    - history_row_number
+    - enough_252d_history
+
+meta_columns:
+  - date
+  - ticker
+  - yf_ticker
+  - close_adj
+  - volume
+
+quality:
+  min_feature_non_null_ratio: 0.50
+  drop_rows_without_any_target: true

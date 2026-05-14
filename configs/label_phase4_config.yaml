@@ -1,0 +1,26 @@
+input:
+  combined_features: "data/features/daily_features.parquet"
+  feature_manifest: "data/processed/feature_manifest.csv"
+
+output:
+  labels: "data/labels/future_returns.parquet"
+  label_manifest: "data/processed/label_manifest.csv"
+  summary: "reports/phase4_label_summary.txt"
+  checkpoint: "checkpoints/CHECKPOINT_04_LABELS_OK.txt"
+
+price_column: "close_adj"
+
+horizons:
+  1m: 21
+  2m: 42
+  3m: 63
+  4m: 84
+  5m: 105
+  6m: 126
+  7m: 147
+  8m: 168
+
+quality:
+  min_rows_per_ticker: 300
+  min_valid_labels_1m: 100
+  min_valid_labels_8m: 50

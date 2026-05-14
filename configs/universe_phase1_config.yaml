@@ -1,0 +1,33 @@
+nasdaq_listed_url: "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt"
+
+market_categories:
+  - Q
+  - G
+  - S
+
+filters:
+  min_price: 0.50
+  max_price: 100.00
+  min_avg_volume_20d: 100000
+  min_avg_dollar_volume_20d: 500000
+  min_price_rows: 20
+
+yfinance:
+  period: "3mo"
+  batch_size: 50
+  sleep_seconds: 0.5
+
+reject_name_keywords:
+  - warrant
+  - unit
+  - right
+  - preferred
+  - preference
+  - note
+  - notes
+  - bond
+  - debenture
+  - etf
+  - etn
+  - fund
+  - nextshares

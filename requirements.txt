@@ -1,0 +1,9 @@
+numpy
+pandas
+pyarrow
+yfinance
+scikit-learn
+joblib
+tqdm
+pyyaml
+matplotlib

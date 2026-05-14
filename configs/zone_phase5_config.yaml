@@ -1,0 +1,95 @@
+input:
+  future_returns: "data/labels/future_returns.parquet"
+  label_manifest: "data/processed/label_manifest.csv"
+
+output:
+  zone_labels: "data/labels/zone_labels.parquet"
+  zone_manifest: "data/processed/zone_label_manifest.csv"
+  zone_distribution: "reports/phase5_zone_distribution.csv"
+  summary: "reports/phase5_zone_summary.txt"
+  checkpoint: "checkpoints/CHECKPOINT_05_ZONE_LABELS_OK.txt"
+
+horizons:
+  - 1m
+  - 2m
+  - 3m
+  - 4m
+  - 5m
+  - 6m
+  - 7m
+  - 8m
+
+# Future returns are decimal ratios:
+# +3%  =  0.03
+# -3%  = -0.03
+
+exact_zones:
+  DOWN_20_PLUS:
+    lower: null
+    upper: -0.20
+  DOWN_15_20:
+    lower: -0.20
+    upper: -0.15
+  DOWN_10_15:
+    lower: -0.15
+    upper: -0.10
+  DOWN_5_10:
+    lower: -0.10
+    upper: -0.05
+  DOWN_3_5:
+    lower: -0.05
+    upper: -0.03
+  DOWN_0_3:
+    lower: -0.03
+    upper: 0.00
+
+  UP_0_3:
+    lower: 0.00
+    upper: 0.03
+  UP_3_5:
+    lower: 0.03
+    upper: 0.05
+  UP_5_10:
+    lower: 0.05
+    upper: 0.10
+  UP_10_15:
+    lower: 0.10
+    upper: 0.15
+  UP_15_20:
+    lower: 0.15
+    upper: 0.20
+  UP_20_PLUS:
+    lower: 0.20
+    upper: null
+
+threshold_zones:
+  UP_5_PLUS:
+    direction: up
+    threshold: 0.05
+  UP_10_PLUS:
+    direction: up
+    threshold: 0.10
+  UP_15_PLUS:
+    direction: up
+    threshold: 0.15
+  UP_20_PLUS_THR:
+    direction: up
+    threshold: 0.20
+
+  DOWN_5_PLUS:
+    direction: down
+    threshold: -0.05
+  DOWN_10_PLUS:
+    direction: down
+    threshold: -0.10
+  DOWN_15_PLUS:
+    direction: down
+    threshold: -0.15
+  DOWN_20_PLUS_THR:
+    direction: down
+    threshold: -0.20
+
+quality:
+  min_rows_per_ticker: 300
+  min_valid_1m: 100
+  min_valid_8m: 50

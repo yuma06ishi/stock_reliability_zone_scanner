@@ -1,0 +1,69 @@
+project_name: stock_reliability_zone_scanner
+
+virtual_env: stock_option
+
+horizons:
+  1m: 21
+  2m: 42
+  3m: 63
+  4m: 84
+  5m: 105
+  6m: 126
+  7m: 147
+  8m: 168
+
+zones:
+  small_exact:
+    - UP_0_3
+    - DOWN_0_3
+
+  threshold_up:
+    - UP_5_PLUS
+    - UP_10_PLUS
+    - UP_15_PLUS
+    - UP_20_PLUS
+
+  threshold_down:
+    - DOWN_5_PLUS
+    - DOWN_10_PLUS
+    - DOWN_15_PLUS
+    - DOWN_20_PLUS
+
+refine_stage:
+  enabled: true
+  candidate_pool_size: 100
+  run_refine_on_all_stocks: false
+
+recency_windows:
+  last_1y: 252
+  last_6m: 126
+  last_3m: 63
+  last_1m: 21
+  last_1w: 5
+  last_3d: 3
+  yesterday: 1
+
+initial_recency_weights:
+  old_history: 1.0
+  last_1y: 1.2
+  last_6m: 1.5
+  last_3m: 2.0
+  last_1m: 3.0
+  last_1w: 4.0
+  last_3d: 5.0
+  yesterday: 6.0
+
+candidate_selection:
+  top_n_for_refine: 100
+  selection_basis:
+    - general_model_score
+    - stock_zone_reliability
+    - lift_over_baseline
+    - liquidity_pass
+    - risk_filter_pass
+
+notes:
+  - General model runs on all valid stocks.
+  - Refine model runs only on selected top candidate pool, not all stocks.
+  - Candidate pool is not random.
+  - Refine stage uses recency-weighted learning.

@@ -1,0 +1,68 @@
+input:
+  zone_labels: "data/labels/zone_labels.parquet"
+
+output:
+  reliability: "reports/baseline_zone_reliability.csv"
+  leaderboard: "reports/baseline_zone_leaderboard.csv"
+  summary: "reports/phase6_baseline_summary.txt"
+  checkpoint: "checkpoints/CHECKPOINT_06_BASELINE_RELIABILITY_OK.txt"
+
+horizons:
+  - 1m
+  - 2m
+  - 3m
+  - 4m
+  - 5m
+  - 6m
+  - 7m
+  - 8m
+
+zones:
+  exact:
+    - UP_0_3
+    - DOWN_0_3
+    - UP_3_5
+    - DOWN_3_5
+    - UP_5_10
+    - DOWN_5_10
+    - UP_10_15
+    - DOWN_10_15
+    - UP_15_20
+    - DOWN_15_20
+    - UP_20_PLUS
+    - DOWN_20_PLUS
+
+  threshold:
+    - UP_5_PLUS
+    - UP_10_PLUS
+    - UP_15_PLUS
+    - UP_20_PLUS_THR
+    - DOWN_5_PLUS
+    - DOWN_10_PLUS
+    - DOWN_15_PLUS
+    - DOWN_20_PLUS_THR
+
+recent_windows:
+  last_1y: 252
+  last_6m: 126
+  last_3m: 63
+  last_1m: 21
+
+minimum_counts:
+  exact_0_3: 30
+  threshold_5_plus: 20
+  threshold_10_plus: 15
+  threshold_15_plus: 10
+  threshold_20_plus: 8
+  other_exact: 15
+
+target_hit_rates:
+  exact_0_3: 0.90
+  threshold_5_plus: 0.80
+  threshold_10_plus: 0.65
+  threshold_15_plus: 0.55
+  threshold_20_plus: 0.45
+  other_exact: 0.50
+
+leaderboard:
+  top_n: 500

@@ -1,0 +1,27 @@
+input_universe: "data/processed/universe.csv"
+
+output:
+  price_dir: "data/prices"
+  manifest: "data/processed/price_manifest.csv"
+  summary: "reports/phase2_price_summary.txt"
+  checkpoint: "checkpoints/CHECKPOINT_02_PRICES_OK.txt"
+
+yfinance:
+  period: "10y"
+  interval: "1d"
+  batch_size: 25
+  sleep_seconds: 1.0
+  max_retries: 3
+
+filters:
+  min_rows: 300
+  require_adjusted_close: false
+
+columns:
+  keep:
+    - Open
+    - High
+    - Low
+    - Close
+    - Adj Close
+    - Volume

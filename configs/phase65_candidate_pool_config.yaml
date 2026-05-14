@@ -1,0 +1,54 @@
+input:
+  baseline_reliability: reports/baseline_zone_reliability.csv
+  zone_labels: data/labels/zone_labels.parquet
+output:
+  dedup_reliability: reports/phase65_zone_reliability_dedup.csv
+  stability: reports/phase65_candidate_zone_stability.csv
+  candidate_pool: reports/phase65_candidate_pool_top100.csv
+  refine_tickers: reports/phase65_refine_input_tickers.txt
+  summary: reports/phase65_summary.txt
+  checkpoint: checkpoints/CHECKPOINT_065_CANDIDATE_POOL_OK.txt
+candidate_pool:
+  top_n_tickers: 100
+  max_zones_per_ticker: 3
+dedup:
+  remove_thr_aliases: true
+  canonical_suffix_to_remove: _THR
+recent_windows:
+  last_1y: 252
+  last_6m: 126
+  last_3m: 63
+  last_1m: 21
+filters:
+  min_positive_count_for_pool: 15
+  min_valid_count_for_pool: 80
+  min_lift_over_global: 0.1
+  min_recent_3m_count: 20
+  max_allowed_3m_hit_rate_drop: 0.35
+  min_small_zone_hit_rate: 0.8
+  min_5plus_hit_rate: 0.65
+  min_10plus_hit_rate: 0.5
+score_weights:
+  reliability_score: 0.35
+  hit_rate: 0.2
+  lift_over_global: 0.2
+  recent_3m_hit_rate: 0.15
+  move_size_score: 0.1
+groups:
+  include_decisions:
+  - RELIABLE_SMALL_UP
+  - RELIABLE_SMALL_DOWN
+  - WATCH_SMALL_UP
+  - WATCH_SMALL_DOWN
+  - MEDIUM_UP
+  - MEDIUM_DOWN
+  - WATCH_MEDIUM_UP
+  - WATCH_MEDIUM_DOWN
+  - HIGH_VALUE_UP
+  - HIGH_VALUE_DOWN
+  - WATCH_BIG_UP
+  - WATCH_BIG_DOWN
+  - RELIABLE_EXACT_UP
+  - RELIABLE_EXACT_DOWN
+prefilter:
+  max_rows_for_stability: 8000

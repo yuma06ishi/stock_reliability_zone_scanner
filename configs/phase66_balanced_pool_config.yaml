@@ -1,0 +1,33 @@
+input:
+  stability: "reports/phase65_candidate_zone_stability.csv"
+
+output:
+  balanced_pool: "reports/phase66_candidate_pool_balanced_top100.csv"
+  balanced_tickers: "reports/phase66_refine_input_tickers_balanced.txt"
+  selected_zones: "reports/phase66_selected_candidate_zones_balanced.csv"
+  summary: "reports/phase66_balanced_pool_summary.txt"
+  checkpoint: "checkpoints/CHECKPOINT_066_BALANCED_POOL_OK.txt"
+
+pool:
+  target_size: 100
+  max_zones_per_ticker: 3
+
+# Try to avoid pure DOWN-heavy pool.
+# If not enough UP candidates exist, script fills with best remaining candidates.
+quotas:
+  high_value_up: 25
+  high_value_down: 25
+  medium_up: 15
+  medium_down: 15
+  small_up: 10
+  small_down: 10
+
+filters:
+  require_recent_stability_pass: true
+  min_positive_count: 15
+  min_valid_count: 80
+  min_lift_over_global: 0.05
+
+fallback:
+  allow_low_confidence_small_up: true
+  allow_watch_candidates: true

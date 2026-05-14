@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "Stock Reliability Zone Scanner"
+message: "If you use this research code, please cite this repository."
+type: software
+authors:
+  - family-names: Ishimura
+    given-names: Yuma
+repository-code: "https://github.com/yuma06ishi/stock_reliability_zone_scanner"
+abstract: "Ongoing academic research project for historical stock movement reliability-zone analysis using machine learning, walk-forward validation, and recency-weighted refinement."
+keywords:
+  - machine learning
+  - stock prediction
+  - time series
+  - reliability analysis
+  - academic research
+license: MIT

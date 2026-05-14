@@ -1,0 +1,52 @@
+input:
+  price_manifest: "data/processed/price_manifest.csv"
+  price_dir: "data/prices"
+
+output:
+  per_ticker_dir: "data/features/per_ticker"
+  combined_features: "data/features/daily_features.parquet"
+  feature_manifest: "data/processed/feature_manifest.csv"
+  summary: "reports/phase3_feature_summary.txt"
+  checkpoint: "checkpoints/CHECKPOINT_03_FEATURES_OK.txt"
+
+feature_settings:
+  use_adjusted_ohlc: true
+  min_rows_required: 300
+
+return_windows:
+  - 1
+  - 3
+  - 5
+  - 10
+  - 20
+  - 60
+  - 120
+  - 252
+
+moving_average_windows:
+  - 5
+  - 10
+  - 20
+  - 60
+  - 120
+  - 252
+
+volatility_windows:
+  - 5
+  - 10
+  - 20
+  - 60
+  - 120
+
+volume_windows:
+  - 5
+  - 20
+  - 60
+
+breakout_windows:
+  - 20
+  - 60
+  - 120
+
+quality:
+  min_valid_feature_ratio: 0.50

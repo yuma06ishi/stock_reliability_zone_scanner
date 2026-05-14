@@ -1,0 +1,78 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+stock_option/
+stock_env/
+venv/
+.env/
+.env
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+logs/
+*.log
+
+# Large data
+data/raw/
+data/prices/
+data/features/
+data/labels/
+data/modeling/
+data/processed/
+data/predictions/
+*.parquet
+*.pkl
+*.joblib
+*.csv.gz
+
+# Models
+models/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Checkpoints
+checkpoints/
+
+# Generated reports
+reports/*.csv
+reports/**/*.csv
+reports/*.parquet
+reports/**/*.parquet
+reports/*.html
+reports/**/*.html
+
+# Keep manually written report README files
+!reports/README.md
+!reports/modeling/README.md
+
+# Secrets / credentials
+*.key
+*.pem
+*.token
+secrets/
+credentials/
+.envrc
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/
+
+# CCAST / scratch / temporary
+slurm-*.out
+*.err
+*.out
+tmp/
+scratch/
